@@ -20,6 +20,7 @@ permalink: /
 #experience{margin-top:56px}#experience ul{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}#experience li{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:20px 0;align-items:baseline}#experience li+li{border-top:1px solid var(--line)}#experience h3{font:600 18px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}#experience h3 span{display:inline-block;color:var(--jade);font-weight:500;font-size:14px;margin-left:10px}.dates{font-size:14px;color:var(--jade);font-variant-numeric:tabular-nums}#experience p{grid-column:1/-1;color:var(--muted);font-size:15px}
 @media(max-width:720px){#experience{margin-top:36px}#experience h2{font-size:32px}#experience ul{margin-top:20px}#experience li{grid-template-columns:1fr;gap:6px;padding:16px 0}#experience h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}#experience h3 span{margin:0;font-size:13px}.dates{font-size:13px}header{gap:10px}nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:370px){nav{font-size:12px;gap:8px}}
+.hero .invite{margin-top:16px;color:var(--ink);font-size:16px}.contact{position:relative}#email{display:inline-flex;align-items:center;gap:6px;color:var(--jade);font:inherit;border:0;padding:5px 0}#email:hover{text-decoration:underline;text-underline-offset:4px}#copy-note:not(:empty){position:absolute;top:100%;right:0;padding:6px 12px;border-radius:6px;background:var(--ink);color:white;font-size:13px;white-space:nowrap;z-index:2}#manual{grid-column:1/-1;max-width:100%;width:270px;padding:7px;border:1px solid var(--line);font:inherit;color:var(--ink)}@media(max-width:720px){.hero .invite{margin:0}}
 </style>
 </head>
 <body id="top">
@@ -28,7 +29,8 @@ permalink: /
 <section class="hero">
 <div class="intro"><div class="identity"><div class="label">PhD student &nbsp; / &nbsp; CUHK</div><h1>Yuxuan Zhang</h1></div>
 <p>I’m a PhD student at The Chinese University of Hong Kong, advised by <a href="https://www.cse.cuhk.edu.hk/people/faculty/liwei-wang/">Prof. Liwei Wang</a>. I work on computer vision and multimodal learning, with a focus on diffusion models for image and video generation and editing. I earned my master’s degree at Shanghai Jiao Tong University under the supervision of <a href="https://www.aero.sjtu.edu.cn/en/faculty/163">Prof. Zhongliang Jing</a>.</p>
-<div class="links"><a href="https://scholar.google.com/citations?user=f2VoRWYAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://github.com/Xiaojiu-z">GitHub ↗</a><a href="mailto:zyx153@sjtu.edu.cn">Email ↗</a></div></div>
+<p class="invite">I’d love to hear from researchers in academia and industry about research collaborations and internship opportunities. Feel free to reach out anytime!</p>
+<div class="links"><a href="https://scholar.google.com/citations?user=f2VoRWYAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://github.com/Xiaojiu-z">GitHub ↗</a><span class="contact"><a id="email" href="mailto:yxzhang@cse.cuhk.edu.hk" title="Copy yxzhang@cse.cuhk.edu.hk">Email <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></a><span id="copy-note" role="status"></span></span><input id="manual" hidden readonly aria-label="Email address to copy manually"></div></div>
 <img class="portrait" src="./assets/img/me.jpeg" alt="Yuxuan Zhang" width="205" style="height:auto">
 </section>
 <section id="research" aria-label="Research directions">
@@ -67,6 +69,30 @@ permalink: /
 <footer><span>Yuxuan Zhang · Hong Kong</span><a href="#top">Back to top ↑</a></footer>
 <dialog id="figure" aria-labelledby="figtitle"><form method="dialog"><strong id="figtitle"></strong><button autofocus>Close</button></form><img alt=""></dialog>
 <script>
+const emailLink=document.getElementById('email');
+const copyNote=document.getElementById('copy-note');
+const manual=document.getElementById('manual');
+let copyTimer;
+emailLink.setAttribute('role','button');
+emailLink.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();emailLink.click()}});
+emailLink.addEventListener('click',async e=>{
+  e.preventDefault();
+  clearTimeout(copyTimer);
+  const address=emailLink.getAttribute('href').slice(7);
+  try {
+    await navigator.clipboard.writeText(address);
+    manual.hidden=true;
+    copyNote.textContent='Email copied!';
+  } catch {
+    manual.value=address;
+    manual.hidden=false;
+    manual.focus();
+    manual.select();
+    copyNote.textContent='Copy manually';
+  }
+  copyTimer=setTimeout(()=>{copyNote.textContent=''},2400);
+});
+
 const viewer=document.getElementById('figure');
 if(typeof viewer.showModal==='function')document.querySelectorAll('.thumb').forEach(thumb=>thumb.addEventListener('click',event=>{
 if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
